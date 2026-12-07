@@ -4,12 +4,13 @@ import { readFile } from 'node:fs/promises'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono } from 'hono'
-import { streamSSE } from 'hono/streaming'
+import { createUIMessageStream, createUIMessageStreamResponse } from 'ai'
 import { createAnthropic } from '@ai-sdk/anthropic'
 import { AGENT_MODEL, ask, type AgentTurn } from './agent'
 import * as audit from './audit'
 import * as budget from './budget'
 import { handleMcpRequest } from './mcp'
+import type { LedgerMessage } from '../src/lib/chatMessage'
 import type { AuditEntry } from '../src/lib/types'
 
 const apiKey = process.env.ANTHROPIC_API_KEY
@@ -72,22 +73,19 @@ app.post('/api/ask', async (c) => {
   budget.startRequest(code)
   const history = Array.isArray(body.history) ? body.history : []
 
-  return streamSSE(c, async (stream) => {
-    try {
-      const result = await ask(client, history, question, {
-        onText: (delta) => stream.writeSSE({ event: 'text', data: JSON.stringify({ text: delta }) }),
-        onChart: (chart) => stream.writeSSE({ event: 'chart', data: JSON.stringify(chart) }),
-        onCitation: (citation) => stream.writeSSE({ event: 'citation', data: JSON.stringify(citation) }),
+  const stream = createUIMessageStream<LedgerMessage>({
+    execute: ({ writer }) => {
+      const result = ask(client, history, question, {
+        writer,
+        abortSignal: c.req.raw.signal,
+        onStepUsage: budget.chargeTokens,
       })
-      budget.chargeTokens(result.usage.inputTokens + result.usage.outputTokens)
-      await stream.writeSSE({ event: 'done', data: JSON.stringify(result.payload) })
-    } catch (err) {
-      await stream.writeSSE({
-        event: 'error',
-        data: JSON.stringify({ message: err instanceof Error ? err.message : String(err) }),
-      })
-    }
+      writer.merge(result.toUIMessageStream({ sendReasoning: false }))
+    },
+    onError: (err) => (err instanceof Error ? err.message : String(err)),
   })
+
+  return createUIMessageStreamResponse({ stream })
 })
 
 // Shared decision log — read is public (it's the point: cross-surface visibility), write is

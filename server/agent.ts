@@ -1,11 +1,11 @@
-// Server-side agent on the Vercel AI SDK: system prompt, Zod tools and one streamText call, reusing the same ledgerQuery engine as scripted mode.
+// Server-side agent on the Vercel AI SDK: system prompt, Zod tools that stream data parts, and one streamText call over the same ledgerQuery engine as scripted mode.
 
 import type { AnthropicProvider, AnthropicProviderOptions } from '@ai-sdk/anthropic'
-import { isStepCount, streamText, tool, type ModelMessage } from 'ai'
+import { isStepCount, streamText, tool, type ModelMessage, type UIMessageStreamWriter } from 'ai'
 import { z } from 'zod'
 import { CATEGORIES, MONTHS } from '../src/data/ledger'
 import { categoryTotals, filterEntries, monthlyTotals } from '../src/lib/ledgerQuery'
-import type { AssistantPayload, ChartSpec, CitationDef, ProposedAction } from '../src/lib/types'
+import type { LedgerMessage } from '../src/lib/chatMessage'
 import { filterShape, proposeActionShape, toFilter } from './ledgerSchemas'
 
 const MODEL = 'claude-sonnet-5'
@@ -49,14 +49,9 @@ const chartSchema = z.object({
   series: z.array(z.object({ name: z.string(), data: z.array(z.number()) })),
 })
 
-interface TurnState {
-  citations: CitationDef[]
-  chart?: ChartSpec
-  action?: ProposedAction
-  advisory: boolean
-}
+function buildTools(writer: UIMessageStreamWriter<LedgerMessage>) {
+  let citationCount = 0
 
-function buildTools(state: TurnState) {
   return {
     query_ledger: tool({
       description:
@@ -79,7 +74,7 @@ function buildTools(state: TurnState) {
       description: 'Render a chart in the UI. Call at most once per answer, with data you obtained from query_ledger.',
       inputSchema: chartSchema,
       execute: async (chart) => {
-        state.chart = chart
+        writer.write({ type: 'data-chart', id: 'chart', data: chart })
         return 'Chart rendered.'
       },
     }),
@@ -92,8 +87,9 @@ function buildTools(state: TurnState) {
         entry_ids: z.array(z.string()).describe('Ledger row ids, e.g. ["L-0012"]'),
       }),
       execute: async ({ label, entry_ids }) => {
-        state.citations.push({ label, entryIds: entry_ids })
-        return `Citation registered as [${state.citations.length}].`
+        citationCount += 1
+        writer.write({ type: 'data-citation', id: `citation-${citationCount}`, data: { label, entryIds: entry_ids } })
+        return `Citation registered as [${citationCount}].`
       },
     }),
 
@@ -102,7 +98,7 @@ function buildTools(state: TurnState) {
         'Flag this answer as interpretive — analysis, a judgment, or a recommendation rather than a plain figure lookup. Renders a quiet "not financial advice" footer. Call at most once, only when the answer goes beyond reporting figures.',
       inputSchema: z.object({}),
       execute: async () => {
-        state.advisory = true
+        writer.write({ type: 'data-advisory', id: 'advisory', data: true })
         return 'Advisory footer added.'
       },
     }),
@@ -118,25 +114,21 @@ function buildTools(state: TurnState) {
           .describe('For elevated actions: the exact string the human must re-type to authorize, e.g. the amount'),
       }),
       execute: async ({ title, description, draft, risk, confirmValue }) => {
-        if (risk === 'elevated') {
-          if (!confirmValue?.trim()) {
-            throw new Error('An elevated action needs a non-empty confirmValue. Call propose_action again with one.')
-          }
-          state.action = { title, description, draft, risk, confirmValue }
-        } else {
-          state.action = { title, description, draft, risk: 'standard' }
+        if (risk === 'elevated' && !confirmValue?.trim()) {
+          throw new Error('An elevated action needs a non-empty confirmValue. Call propose_action again with one.')
         }
+        writer.write({
+          type: 'data-action',
+          id: 'action',
+          data:
+            risk === 'elevated'
+              ? { title, description, draft, risk, confirmValue: confirmValue! }
+              : { title, description, draft, risk: 'standard' },
+        })
         return 'Action proposed — awaiting human approval.'
       },
     }),
   }
-}
-
-export interface AgentCallbacks {
-  /** Called with each streamed text delta (not the accumulated string). */
-  onText: (delta: string) => void
-  onChart: (chart: ChartSpec) => void
-  onCitation: (citation: CitationDef) => void
 }
 
 export interface AgentTurn {
@@ -144,71 +136,30 @@ export interface AgentTurn {
   text: string
 }
 
-export interface AgentResult {
-  payload: AssistantPayload
-  /** Token usage summed across every step, for budget accounting. */
-  usage: { inputTokens: number; outputTokens: number }
+export interface AskOptions {
+  writer: UIMessageStreamWriter<LedgerMessage>
+  abortSignal?: AbortSignal
+  onStepUsage: (tokens: number) => void
 }
 
-export async function ask(
-  anthropic: AnthropicProvider,
-  history: AgentTurn[],
-  question: string,
-  cb: AgentCallbacks,
-): Promise<AgentResult> {
+export function ask(anthropic: AnthropicProvider, history: AgentTurn[], question: string, opts: AskOptions) {
   const messages: ModelMessage[] = [
     ...history.map((t): ModelMessage => ({ role: t.role, content: t.text })),
     { role: 'user', content: question },
   ]
 
-  const state: TurnState = { citations: [], advisory: false }
-
-  const result = streamText({
+  return streamText({
     model: anthropic(MODEL),
     system: SYSTEM,
     messages,
-    tools: buildTools(state),
+    tools: buildTools(opts.writer),
     stopWhen: isStepCount(MAX_STEPS),
     toolCallConcurrency: 1,
     maxOutputTokens: 8192,
+    abortSignal: opts.abortSignal,
     providerOptions: {
       anthropic: { thinking: { type: 'adaptive' } } satisfies AnthropicProviderOptions,
     },
+    onStepEnd: ({ usage }) => opts.onStepUsage((usage.inputTokens ?? 0) + (usage.outputTokens ?? 0)),
   })
-
-  let answer = ''
-  let usage = { inputTokens: 0, outputTokens: 0 }
-
-  for await (const part of result.fullStream) {
-    switch (part.type) {
-      case 'text-delta':
-        answer += part.text
-        cb.onText(part.text)
-        break
-      case 'tool-result':
-        if (part.dynamic) break
-        if (part.toolName === 'render_chart') cb.onChart(part.input)
-        if (part.toolName === 'add_citation') cb.onCitation({ label: part.input.label, entryIds: part.input.entry_ids })
-        break
-      case 'finish':
-        usage = {
-          inputTokens: part.totalUsage.inputTokens ?? 0,
-          outputTokens: part.totalUsage.outputTokens ?? 0,
-        }
-        break
-      case 'error':
-        throw part.error instanceof Error ? part.error : new Error(String(part.error))
-    }
-  }
-
-  return {
-    payload: {
-      answer,
-      citations: state.citations,
-      chart: state.chart,
-      action: state.action,
-      advisory: state.advisory || undefined,
-    },
-    usage,
-  }
 }
