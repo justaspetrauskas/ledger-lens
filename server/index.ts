@@ -5,7 +5,7 @@ import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono } from 'hono'
 import { streamSSE } from 'hono/streaming'
-import Anthropic from '@anthropic-ai/sdk'
+import { createAnthropic } from '@ai-sdk/anthropic'
 import { AGENT_MODEL, ask, type AgentTurn } from './agent'
 import * as audit from './audit'
 import * as budget from './budget'
@@ -13,7 +13,7 @@ import { handleMcpRequest } from './mcp'
 import type { AuditEntry } from '../src/lib/types'
 
 const apiKey = process.env.ANTHROPIC_API_KEY
-const client = apiKey ? new Anthropic({ apiKey }) : null
+const client = apiKey ? createAnthropic({ apiKey }) : null
 
 // Demo access codes you hand out, comma-separated in env.
 const CODES = new Set(

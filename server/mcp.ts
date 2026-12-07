@@ -7,7 +7,8 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { z } from 'zod'
 import * as audit from './audit'
-import { CATEGORIES, MONTHS } from '../src/data/ledger'
+import { filterShape, proposeActionShape, toFilter } from './ledgerSchemas'
+import { MONTHS } from '../src/data/ledger'
 import {
   ASSUMED_OPENING_BALANCE,
   cashPosition,
@@ -16,7 +17,6 @@ import {
   findDuplicateCandidates,
   fmtDKK,
   monthlyTotals,
-  type LedgerFilter,
 } from '../src/lib/ledgerQuery'
 
 const ROW_CAP = 50
@@ -33,24 +33,6 @@ function respond(result: unknown, backingEntries: { id: string }[], source = 'le
     source,
   }
   return { content: [{ type: 'text' as const, text: JSON.stringify(envelope) }] }
-}
-
-const filterShape = {
-  category: z.enum(CATEGORIES).optional(),
-  counterparty: z.string().optional(),
-  from_month: z.string().optional().describe('yyyy-mm inclusive'),
-  to_month: z.string().optional().describe('yyyy-mm inclusive'),
-  min_abs_amount: z.number().optional(),
-}
-
-function toFilter(input: { category?: (typeof CATEGORIES)[number]; counterparty?: string; from_month?: string; to_month?: string; min_abs_amount?: number }): LedgerFilter {
-  return {
-    category: input.category,
-    counterparty: input.counterparty,
-    fromMonth: input.from_month,
-    toMonth: input.to_month,
-    minAbsAmount: input.min_abs_amount,
-  }
 }
 
 function buildServer() {
@@ -131,12 +113,7 @@ function buildServer() {
         'Propose a high-impact action (sending a message, moving money) for explicit human sign-off. ' +
         'Never performed — this only writes a pending line to the shared decision log for a human to ' +
         'review in the web app. There is no approval UI on this surface; nothing happens automatically.',
-      inputSchema: {
-        title: z.string().describe('Short action title shown in the decision log'),
-        description: z.string().describe('One line explaining what will happen once approved'),
-        draft: z.string().describe('The draft a human would review — message body or payment instruction'),
-        risk: z.enum(['standard', 'elevated']).optional().describe('elevated = moves money'),
-      },
+      inputSchema: proposeActionShape,
     },
     async ({ title, risk }) => {
       audit.record({ id: `mcp-${randomUUID()}`, title, risk: risk ?? 'standard', decision: 'proposed', source: 'mcp' })
