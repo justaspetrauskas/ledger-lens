@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono } from 'hono'
-import { createUIMessageStream, createUIMessageStreamResponse } from 'ai'
+import { createUIMessageStream, createUIMessageStreamResponse, toUIMessageStream } from 'ai'
 import { createAnthropic } from '@ai-sdk/anthropic'
 import { AGENT_MODEL, ask, type AgentTurn } from './agent'
 import * as audit from './audit'
@@ -80,7 +80,7 @@ app.post('/api/ask', async (c) => {
         abortSignal: c.req.raw.signal,
         onStepUsage: budget.chargeTokens,
       })
-      writer.merge(result.toUIMessageStream({ sendReasoning: false }))
+      writer.merge(toUIMessageStream({ stream: result.stream, sendReasoning: false }))
     },
     onError: (err) => (err instanceof Error ? err.message : String(err)),
   })

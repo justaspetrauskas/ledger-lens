@@ -150,7 +150,7 @@ export function ask(anthropic: AnthropicProvider, history: AgentTurn[], question
 
   return streamText({
     model: anthropic(MODEL),
-    system: SYSTEM,
+    instructions: SYSTEM,
     messages,
     tools: buildTools(opts.writer),
     stopWhen: isStepCount(MAX_STEPS),
