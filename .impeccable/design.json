@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Ledger Lens",
+  "extensions": {
+    "colorMeta": {
+      "ledger-blue": { "role": "primary", "displayName": "Ledger Blue", "canonical": "#2563eb", "tonalRamp": ["#0f2260", "#163391", "#1d4fd0", "#2563eb", "#5b8af0", "#93b3f6", "#d6e3ff", "#eff4ff"] },
+      "review-amber": { "role": "secondary", "displayName": "Review Amber", "canonical": "#e0a63a", "tonalRamp": ["#4a3207", "#7a530c", "#b8860b", "#e0a63a", "#f0c674", "#f7dba3", "#fff4e0", "#fffaf0"] },
+      "outflow-red": { "role": "secondary", "displayName": "Outflow Red", "canonical": "#b42318", "tonalRamp": ["#3d0b07", "#6e150e", "#911c13", "#b42318", "#d4625a", "#e0a3a0", "#fdeceb", "#fef6f5"] },
+      "inflow-green": { "role": "secondary", "displayName": "Inflow Green", "canonical": "#16803c", "tonalRamp": ["#062b14", "#0b4a22", "#10662f", "#16803c", "#4fae70", "#9adbb2", "#e6f6ec", "#f2fbf5"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1a2233", "tonalRamp": ["#0d121c", "#1a2233", "#323c4f", "#5b6577", "#8a93a3", "#c3c9d3", "#e4e7ec", "#f7f8fa"] },
+      "paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f7f8fa" },
+      "rule": { "role": "neutral", "displayName": "Hairline Rule", "canonical": "#e4e7ec" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Empty-state headline only." },
+      "figure": { "displayName": "Figure", "purpose": "KPI values, tabular." },
+      "body": { "displayName": "Body", "purpose": "Messages and prose in the 780px column." },
+      "control": { "displayName": "Control", "purpose": "Buttons, banners, pills." },
+      "table": { "displayName": "Table", "purpose": "Citation drawer rows, tabular." },
+      "label": { "displayName": "Label", "purpose": "Uppercase KPI labels, verdicts, risk chips." },
+      "mono": { "displayName": "Mono", "purpose": "Step-up confirmation codes only." }
+    },
+    "shadows": [
+      { "name": "overlay-drawer", "value": "-8px 0 24px rgba(0,0,0,0.12)", "purpose": "Mobile drawer floating over content; the only shadow." },
+      { "name": "status-halo", "value": "0 0 0 3px rgba(22,128,60,0.18)", "purpose": "Soft ring around status dots, tinted to the dot's hue." }
+    ],
+    "motion": [
+      { "name": "stream-cursor", "value": "blink 1s steps(1) infinite", "purpose": "Blue block cursor while an answer streams." },
+      { "name": "chat-scroll", "value": "scroll-behavior: smooth", "purpose": "Thread follows new messages." }
+    ],
+    "breakpoints": [
+      { "name": "kpi-wrap", "value": "620px" },
+      { "name": "drawer-overlay", "value": "860px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Approve / Ask. The one solid blue action per context.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Approve</button>",
+      "css": ".ds-btn { border: 1px solid var(--border, #e4e7ec); background: var(--surface, #fff); color: var(--text, #1a2233); border-radius: 10px; padding: 9px 16px; font: 600 13.5px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; cursor: pointer; } .ds-btn-primary { background: var(--accent, #2563eb); border-color: var(--accent, #2563eb); color: #fff; } .ds-btn-primary:hover { background: #1d4fd0; border-color: #1d4fd0; } .ds-btn:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.5; cursor: default; }"
+    },
+    {
+      "name": "Secondary and Danger Buttons",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Edit draft (secondary) and Reject (danger: red text, never red fill).",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-btn2\">Edit draft</button><button class=\"ds-btn2 ds-btn2-danger\">Reject</button></div>",
+      "css": ".ds-btn2 { border: 1px solid var(--border, #e4e7ec); background: var(--surface, #fff); color: var(--text, #1a2233); border-radius: 10px; padding: 9px 16px; font: 600 13.5px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; cursor: pointer; } .ds-btn2:hover { border-color: var(--accent, #2563eb); } .ds-btn2-danger { color: var(--red, #b42318); } .ds-btn2-danger:hover { border-color: var(--red, #b42318); } .ds-btn2:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Composer Input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Question field with blue focus border and wash outline.",
+      "html": "<input class=\"ds-input\" placeholder=\"Ask about the books…\" />",
+      "css": ".ds-input { border: 1px solid var(--border, #e4e7ec); border-radius: 10px; padding: 10px 14px; font: 14px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); background: #fff; width: 320px; } .ds-input:focus, .ds-input:focus-visible { outline: 2px solid var(--accent-soft, #eff4ff); border-color: var(--accent, #2563eb); }"
+    },
+    {
+      "name": "Mode Pills",
+      "kind": "nav",
+      "refersTo": "pill-toggle-on",
+      "description": "Scripted / Live toggle in the top bar; on-state is blue wash.",
+      "html": "<div style=\"display:flex;gap:8px\"><span class=\"ds-pill ds-pill-on\">Scripted demo</span><span class=\"ds-pill\"><span class=\"ds-dot\"></span>Live API</span></div>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--border, #e4e7ec); border-radius: 999px; font: 13px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; background: #fff; color: var(--text, #1a2233); cursor: pointer; } .ds-pill:hover { border-color: var(--accent, #2563eb); } .ds-pill-on { background: var(--accent-soft, #eff4ff); border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); font-weight: 600; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green, #16803c); box-shadow: 0 0 0 3px rgba(22,128,60,0.18); }"
+    },
+    {
+      "name": "Suggestion Chip",
+      "kind": "chip",
+      "refersTo": "chip-suggestion",
+      "description": "Prepared questions above the composer.",
+      "html": "<button class=\"ds-chip\">Did we pay June rent?</button>",
+      "css": ".ds-chip { border: 1px solid var(--border, #e4e7ec); background: var(--bg, #f7f8fa); border-radius: 999px; padding: 6px 12px; font: 12.5px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); cursor: pointer; } .ds-chip:hover { border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); background: var(--accent-soft, #eff4ff); } .ds-chip:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Citation Marker",
+      "kind": "custom",
+      "refersTo": "citation-marker",
+      "description": "Inline footnote that opens the backing ledger rows.",
+      "html": "<p class=\"ds-cite-p\">Marketing spend rose 18% year on year<button class=\"ds-cite\">1</button><button class=\"ds-cite\">2</button>.</p>",
+      "css": ".ds-cite-p { font: 15px/1.55 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); } .ds-cite { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 2px; border-radius: 6px; border: 1px solid var(--accent, #2563eb); background: var(--accent-soft, #eff4ff); color: var(--accent, #2563eb); font: 700 11px 'Avenir Next', system-ui, sans-serif; cursor: pointer; vertical-align: text-top; } .ds-cite:hover, .ds-cite:focus-visible { background: var(--accent, #2563eb); color: #fff; outline: none; }"
+    },
+    {
+      "name": "Approval Card",
+      "kind": "card",
+      "refersTo": "approval-card",
+      "description": "Pending side effect awaiting human sign-off; amber by default, red when elevated.",
+      "html": "<div class=\"ds-approval\"><div class=\"ds-approval-title\">Request refund from Nordisk Kontorteknik A/S</div><div class=\"ds-approval-desc\">Suspected double payment of invoice 8841 (7.900 kr.)</div><div class=\"ds-approval-draft\">Subject: Possible double payment — invoice 8841</div><div style=\"display:flex;gap:8px;margin-top:10px\"><button class=\"ds-ab ds-ab-primary\">Approve</button><button class=\"ds-ab\">Edit draft</button><button class=\"ds-ab ds-ab-danger\">Reject</button></div></div>",
+      "css": ".ds-approval { border: 1px solid #f0c674; background: #fffaf0; border-radius: 10px; padding: 14px; font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); max-width: 520px; } .ds-approval-title { font-weight: 600; font-size: 15px; } .ds-approval-desc { font-size: 13px; color: var(--text-dim, #5b6577); margin-bottom: 10px; } .ds-approval-draft { font-size: 13px; background: #fff; border: 1px solid var(--border, #e4e7ec); border-radius: 8px; padding: 12px; } .ds-ab { border: 1px solid var(--border, #e4e7ec); background: #fff; border-radius: 10px; padding: 9px 16px; font: 600 13.5px inherit; font-family: inherit; cursor: pointer; } .ds-ab-primary { background: var(--accent, #2563eb); border-color: var(--accent, #2563eb); color: #fff; } .ds-ab-danger { color: var(--red, #b42318); } .ds-ab:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "KPI Figure",
+      "kind": "custom",
+      "refersTo": "figure",
+      "description": "Always-on financial header figure with label and directional delta.",
+      "html": "<div class=\"ds-kpi\"><span class=\"ds-kpi-label\">Spend · Jun 26</span><span class=\"ds-kpi-value\">315.7K kr</span><span class=\"ds-kpi-delta\">↓ 6% vs May 26</span></div>",
+      "css": ".ds-kpi { display: flex; flex-direction: column; gap: 1px; font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif; } .ds-kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim, #5b6577); } .ds-kpi-value { font-size: 20px; font-weight: 600; line-height: 1.15; color: var(--text, #1a2233); font-variant-numeric: tabular-nums; } .ds-kpi-delta { font-size: 11.5px; font-weight: 600; color: var(--green, #16803c); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Audited Notebook",
+    "overview": "Ledger Lens looks like a calm working notebook where every figure has its footnote and every action waits for a signature. The page is cool grey paper (`paper`) with white working surfaces laid on it, separated by hairline rules instead of shadows. Almost everything is ink on white. Color shows up only when it means something.\n\nIt's calm, precise and plain. Density is moderate. The reading column is capped at 780px so answers read like notes, not a dashboard. The always-on KPI strip and the citation drawer carry the data density. The system never decorates. Trust comes from the footnotes (citation markers), the sign-off cards (approvals) and the log (audit drawer). It doesn't come from ornament.",
+    "keyCharacteristics": [
+      "Cool neutral paper, white surfaces, 1px hairline rules (`rule`) instead of elevation.",
+      "One interactive hue, Ledger Blue. Amber, red and green are kept for review, risk and approval/inflow states.",
+      "Pills for toggles and suggestions, 10px cards for content, 14px speech bubbles with one squared tail corner.",
+      "Every figure uses tabular numerals. Amounts are colored by direction (inflow green, outflow red).",
+      "Motion is almost absent: a blinking stream cursor, smooth chat scroll, nothing else."
+    ],
+    "rules": [
+      { "name": "The Meaning-Only Color Rule", "body": "Every non-neutral color on screen must answer \"what state is this?\" Blue means you can act on it or it's cited. Amber means awaiting review. Red means money out or elevated risk. Green means money in or approved. Never use a semantic hue for decoration.", "section": "colors" },
+      { "name": "The Not-By-Color-Alone Rule", "body": "Direction and state always have a second channel too: an arrow glyph on KPI deltas, a text verdict (APPROVED / REJECTED / PROPOSED) in the audit log, and an uppercase risk label on elevated approvals.", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "Every amount, count, timestamp and code uses `font-variant-numeric: tabular-nums` so columns of numbers line up like a ledger.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Separate with a 1px `rule` border, never a shadow. Shadows are only for things that float over content.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** attach a citation marker to every figure an answer states.",
+      "**Do** keep Ledger Blue as the only interactive hue, and use amber, red and green only for their states.",
+      "**Do** separate surfaces with 1px `rule` borders on `paper`/`surface` layering.",
+      "**Do** use tabular numerals for every amount, count and time, and color amounts by direction.",
+      "**Do** pair every state color with text or a glyph.",
+      "**Do** cap reading content at 780px."
+    ],
+    "donts": [
+      "**Don't** add drop shadows to cards, messages or buttons. Only floating overlays get one.",
+      "**Don't** fill destructive or reject buttons red. Red fill is reserved for nothing.",
+      "**Don't** use semantic hues (amber, red, green) decoratively, or introduce a second accent hue in the UI chrome. The multi-hue chart palette lives only inside charts.",
+      "**Don't** make a proposed action look completed: pending stays amber or red until a human decides.",
+      "**Don't** exceed 26px type or add a display face. Hierarchy comes from weight and dimming."
+    ]
+  }
+}
