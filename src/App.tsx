@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { scriptedFallback, scriptedQAs, type ScriptedQA } from './data/scripted'
-import { streamText, type TextStreamHandle } from './lib/streamText'
+import { useChat } from '@ai-sdk/react'
+import { DefaultChatTransport } from 'ai'
+import { scriptedQAs, type ScriptedQA } from './data/scripted'
 import { Markdown } from './lib/markdown'
 import { flaggedForReviewCount } from './lib/ledgerQuery'
-import { askLive, LiveError, verifyCode, type CodeStatus, type LiveTurn } from './lib/liveClient'
-import type { AssistantPayload, AuditEntry, ChatItem, CitationDef, ProposedAction } from './lib/types'
+import { viewOf, type FallbackReason, type LedgerMessage } from './lib/chatMessage'
+import { verifyCode, type CodeStatus, type Mode } from './lib/liveAccess'
+import type { AuditEntry, ProposedAction } from './lib/types'
 import { ChartMessage } from './components/ChartMessage'
 import { CitationDrawer } from './components/CitationDrawer'
 import { ApprovalCard } from './components/ApprovalCard'
 import { AuditDrawer } from './components/AuditDrawer'
 import { KpiStrip } from './components/KpiStrip'
-
-type Mode = 'scripted' | 'live'
 
 // Where a visitor without a code is pointed to request one.
 const CONTACT_EMAIL = 'justbeready@gmail.com'
@@ -20,20 +20,12 @@ const requestCodeHref =
   `?subject=${encodeURIComponent('Ledger Lens — demo access code')}` +
   `&body=${encodeURIComponent("Hi Justas,\n\nCould I get a demo access code to try Ledger Lens in live mode?\n\nThanks!")}`
 
-// Prefixed per page load so ids stay unique across browser sessions — the audit log now
-// keys shared server-side entries on these (see recordDecision), where two sessions
-// reaching the same counter value would otherwise collide and silently drop a decision.
-const sessionPrefix = Math.random().toString(36).slice(2, 8)
-let nextId = 0
-const uid = () => `${sessionPrefix}-${++nextId}`
-
 // How many items the assistant would flag, and the question that surfaces them.
 const reviewCount = flaggedForReviewCount()
 const anomalyQa = scriptedQAs.find((qa) => qa.id === 'anomalies')
 
-// Why live mode fell back to a scripted answer — shown as a small banner.
-function fallbackNoteFor(err: unknown): string {
-  const reason = err instanceof LiveError ? err.reason : 'network'
+// Why the server answered with the scripted demo instead of the live model — shown under that answer.
+function fallbackNoteFor(reason: FallbackReason): string {
   switch (reason) {
     case 'unauthorized':
       return 'That demo code wasn’t recognised — showing the scripted answer instead.'
@@ -41,21 +33,16 @@ function fallbackNoteFor(err: unknown): string {
       return 'The live demo budget is spent for now — showing the scripted answer instead.'
     case 'unavailable':
       return 'Live mode isn’t configured on this server — showing the scripted answer instead.'
-    default:
-      return 'Couldn’t reach live mode — showing the scripted answer instead.'
   }
 }
 
 export default function App() {
   const [mode, setMode] = useState<Mode>('scripted')
   const [accessCode, setAccessCode] = useState('')
-  const [items, setItems] = useState<ChatItem[]>([])
   const [input, setInput] = useState('')
-  const [busy, setBusy] = useState(false)
   const [active, setActive] = useState<{ itemId: string; n: number } | null>(null)
   const [audit, setAudit] = useState<AuditEntry[]>([])
   const [auditOpen, setAuditOpen] = useState(false)
-  const [fallbackNote, setFallbackNote] = useState<string | null>(null)
   const [liveStatus, setLiveStatus] = useState<{
     available: boolean
     remaining: number
@@ -63,8 +50,32 @@ export default function App() {
   } | null>(null)
   // Whether the typed code is confirmed live (null = empty/unchecked, 'checking' = mid-request).
   const [codeStatus, setCodeStatus] = useState<CodeStatus | 'checking' | null>(null)
-  const streamRef = useRef<TextStreamHandle | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+
+  // The transport is created once; refs let its body function read the current mode and code at send time.
+  const modeRef = useRef(mode)
+  const codeRef = useRef(accessCode)
+  useEffect(() => {
+    modeRef.current = mode
+    codeRef.current = accessCode
+  }, [mode, accessCode])
+
+  // The server decides live vs scripted; the browser only sends the mode, the code and the text of each message.
+  const [transport] = useState(
+    () =>
+      new DefaultChatTransport<LedgerMessage>({
+        api: '/api/ask',
+        body: () => ({ mode: modeRef.current, code: codeRef.current }),
+        prepareSendMessagesRequest: ({ messages, body }) => ({
+          body: {
+            ...body,
+            messages: messages.map((m) => ({ role: m.role, parts: m.parts.filter((p) => p.type === 'text') })),
+          },
+        }),
+      }),
+  )
+  const { messages, sendMessage, status, stop, error } = useChat<LedgerMessage>({ transport })
+  const busy = status === 'submitted' || status === 'streaming'
 
   // Ask the proxy whether live mode is usable (key configured, budget left).
   useEffect(() => {
@@ -105,15 +116,11 @@ export default function App() {
     setAccessCode(liveStatus.publicCode)
   }
 
-  const scrollDown = () => {
+  useEffect(() => {
     requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
     })
-  }
-
-  const patchItem = useCallback((id: string, patch: Partial<ChatItem>) => {
-    setItems((prev) => prev.map((it) => (it.id === id ? ({ ...it, ...patch } as ChatItem) : it)))
-  }, [])
+  }, [messages])
 
   // Load the shared server-side log — used on mount and whenever the drawer opens, so a
   // proposal made from another surface (e.g. MCP) shows up on refresh.
@@ -159,102 +166,23 @@ export default function App() {
     loadAudit()
   }
 
-  // --- scripted flow ---------------------------------------------------------
-
-  const askScripted = (question: string, payload: AssistantPayload) => {
+  const ask = (question: string, qaId?: string) => {
     if (busy) return
-    setBusy(true)
-    const answerId = uid()
-    setItems((prev) => [
-      ...prev,
-      { role: 'user', id: uid(), text: question },
-      { role: 'assistant', id: answerId, streamedText: '', done: false, ...payload },
-    ])
-    scrollDown()
-    streamRef.current = streamText(payload.answer, (text, done) => {
-      patchItem(answerId, { streamedText: text, done })
-      if (done) setBusy(false)
-      scrollDown()
-    })
-  }
-
-  // --- live flow -------------------------------------------------------------
-
-  // Ask via the proxy; on any live failure, fall back to the scripted payload so the demo never dead-ends.
-  const askLiveMode = async (question: string, fallback: AssistantPayload) => {
-    if (busy) return
-    setBusy(true)
-    setFallbackNote(null)
-    const answerId = uid()
-    const history: LiveTurn[] = items
-      .filter((it) => it.role === 'user' || (it.role === 'assistant' && it.done && it.answer))
-      .map((it): LiveTurn => ({
-        role: it.role,
-        text: it.role === 'user' ? it.text : it.answer,
-      }))
-    setItems((prev) => [
-      ...prev,
-      { role: 'user', id: uid(), text: question },
-      { role: 'assistant', id: answerId, streamedText: '', done: false, answer: '', citations: [] },
-    ])
-    scrollDown()
-    try {
-      const payload = await askLive(accessCode, history, question, {
-        onText: (text) => {
-          patchItem(answerId, { streamedText: text, answer: text })
-          scrollDown()
-        },
-        onChart: (chart) => patchItem(answerId, { chart }),
-        onCitation: (c: CitationDef) =>
-          setItems((prev) =>
-            prev.map((it) =>
-              it.id === answerId && it.role === 'assistant'
-                ? { ...it, citations: [...it.citations, c] }
-                : it,
-            ),
-          ),
-      })
-      patchItem(answerId, { ...payload, streamedText: payload.answer, done: true })
-      setBusy(false)
-      scrollDown()
-    } catch (err) {
-      // Reset the in-flight answer to the scripted fallback and stream it.
-      setFallbackNote(fallbackNoteFor(err))
-      setItems((prev) =>
-        prev.map((it) =>
-          it.id === answerId && it.role === 'assistant'
-            ? { ...it, ...fallback, streamedText: '', done: false }
-            : it,
-        ),
-      )
-      scrollDown()
-      streamRef.current = streamText(fallback.answer, (text, done) => {
-        patchItem(answerId, { streamedText: text, done })
-        if (done) setBusy(false)
-        scrollDown()
-      })
-    }
+    void sendMessage({ text: question }, qaId ? { body: { qaId } } : undefined)
   }
 
   const submitFreeText = () => {
     const q = input.trim()
     if (!q) return
     setInput('')
-    if (mode === 'live') void askLiveMode(q, scriptedFallback)
-    else askScripted(q, scriptedFallback)
+    ask(q)
   }
 
-  // Ask a curated question — routes through live or scripted depending on mode.
-  const askQa = (qa: ScriptedQA) => {
-    if (busy) return
-    if (mode === 'live') void askLiveMode(qa.question, qa.payload)
-    else askScripted(qa.question, qa.payload)
-  }
+  const askQa = (qa: ScriptedQA) => ask(qa.question, qa.id)
 
-  const activeItem = items.find((it) => it.id === active?.itemId)
-  const activeCitation =
-    activeItem?.role === 'assistant' && active ? activeItem.citations[active.n - 1] : undefined
-  const streamingNow = busy && mode === 'scripted'
+  const activeMessage = messages.find((m) => m.id === active?.itemId)
+  const activeCitation = activeMessage && active ? viewOf(activeMessage).citations[active.n - 1] : undefined
+  const waitingForFirstChunk = status === 'submitted' && messages.at(-1)?.role === 'user'
 
   return (
     <div className="app">
@@ -327,7 +255,7 @@ export default function App() {
 
       <div className="layout">
         <main className="chat" ref={scrollRef}>
-          {items.length === 0 && (
+          {messages.length === 0 && (
             <div className="empty">
               <h1>Ask the books anything.</h1>
               <p>
@@ -355,39 +283,46 @@ export default function App() {
             </div>
           )}
 
-          {items.map((it) =>
-            it.role === 'user' ? (
-              <div key={it.id} className="msg msg-user">{it.text}</div>
-            ) : (
-              <div key={it.id} className="msg msg-assistant">
+          {messages.map((m, idx) => {
+            const view = viewOf(m)
+            if (m.role === 'user') {
+              return <div key={m.id} className="msg msg-user">{view.text}</div>
+            }
+            const done = !(busy && idx === messages.length - 1)
+            return (
+              <div key={m.id} className="msg msg-assistant">
                 <Markdown
-                  text={it.streamedText}
-                  activeCitation={active?.itemId === it.id ? active.n : null}
+                  text={view.text}
+                  activeCitation={active?.itemId === m.id ? active.n : null}
                   onCitationClick={(n) => {
                     setAuditOpen(false)
-                    setActive((cur) =>
-                      cur?.itemId === it.id && cur.n === n ? null : { itemId: it.id, n },
-                    )
+                    setActive((cur) => (cur?.itemId === m.id && cur.n === n ? null : { itemId: m.id, n }))
                   }}
                 />
-                {!it.done && <span className="cursor" aria-hidden />}
-                {it.done && it.chart && <ChartMessage spec={it.chart} />}
-                {it.done && it.action && (
-                  <ApprovalCard
-                    action={it.action}
-                    onDecision={(o) => recordDecision(it.id, it.action!, o)}
-                  />
+                {!done && <span className="cursor" aria-hidden />}
+                {done && view.chart && <ChartMessage spec={view.chart} />}
+                {done && view.action && (
+                  <ApprovalCard action={view.action} onDecision={(o) => recordDecision(m.id, view.action!, o)} />
                 )}
-                {it.done && it.advisory && (
+                {m.metadata?.reason && (
+                  <div className="hint hint--fallback">{fallbackNoteFor(m.metadata.reason)}</div>
+                )}
+                {done && view.advisory && (
                   <div className="advisory-note">
                     Analysis, not financial advice — verify against the cited rows.
                   </div>
                 )}
               </div>
-            ),
+            )
+          })}
+
+          {waitingForFirstChunk && (
+            <div className="msg msg-assistant">
+              <span className="cursor" aria-hidden />
+            </div>
           )}
 
-          {fallbackNote && <div className="hint hint--fallback">{fallbackNote}</div>}
+          {error && <div className="hint hint--fallback">The answer stopped partway: {error.message}</div>}
 
           {mode === 'live' && (
             <div className="hint">
@@ -445,8 +380,8 @@ export default function App() {
                 : 'Free text needs Live mode — or pick a question above'
             }
           />
-          {streamingNow ? (
-            <button type="button" className="btn" onClick={() => streamRef.current?.stop()}>
+          {busy ? (
+            <button type="button" className="btn" onClick={() => void stop()}>
               ⏹ Stop
             </button>
           ) : (
@@ -456,7 +391,7 @@ export default function App() {
               disabled={busy || !input.trim()}
               onClick={submitFreeText}
             >
-              {busy ? '…' : 'Ask'}
+              Ask
             </button>
           )}
         </div>
