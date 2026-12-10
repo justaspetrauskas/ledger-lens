@@ -1,9 +1,10 @@
 import type { AuditEntry } from '../lib/types'
+import { Icon, type IconName } from './Icon'
 
 const fmtTime = (t: number) =>
   new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 
-const badge: Record<AuditEntry['decision'], string> = { approved: '✓', rejected: '✕', proposed: '○' }
+const badge: Record<AuditEntry['decision'], IconName> = { approved: 'check', rejected: 'x', proposed: 'circle' }
 const verdictLabel: Record<AuditEntry['decision'], string> = {
   approved: 'Approved',
   rejected: 'Rejected',
@@ -29,7 +30,7 @@ export function AuditDrawer({
           </div>
         </div>
         <button type="button" className="drawer-close" onClick={onClose} aria-label="Close audit log">
-          ✕
+          <Icon name="x" />
         </button>
       </div>
 
@@ -44,7 +45,7 @@ export function AuditDrawer({
             {[...entries].reverse().map((e) => (
               <li key={e.id} className={`audit-row audit-row--${e.decision}`}>
                 <span className="audit-badge" aria-hidden>
-                  {badge[e.decision]}
+                  <Icon name={badge[e.decision]} size={14} />
                 </span>
                 <div className="audit-main">
                   <div className="audit-title">{e.title}</div>

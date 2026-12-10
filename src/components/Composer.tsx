@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { scriptedQAs } from '../data/scripted'
 import type { Mode } from '../lib/chatMessage'
+import { Icon } from './Icon'
 
 // Suggested-question chips plus the free-text input.
 export function Composer({
@@ -15,6 +16,9 @@ export function Composer({
   onStop: () => void
 }) {
   const [input, setInput] = useState('')
+
+  const placeholder =
+    mode === 'live' ? 'Ask anything about the books…' : 'Free text needs Live mode — or pick a question above'
 
   const submit = () => {
     const q = input.trim()
@@ -34,17 +38,16 @@ export function Composer({
       </div>
       <div className="input-row">
         <input
+          aria-label="Question"
           value={input}
           disabled={busy}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && submit()}
-          placeholder={
-            mode === 'live' ? 'Ask anything about the books…' : 'Free text needs Live mode — or pick a question above'
-          }
+          placeholder={placeholder}
         />
         {busy ? (
           <button type="button" className="btn" onClick={onStop}>
-            ⏹ Stop
+            <Icon name="stop" size={14} /> Stop
           </button>
         ) : (
           <button type="button" className="btn btn-primary" disabled={!input.trim()} onClick={submit}>
@@ -52,6 +55,10 @@ export function Composer({
           </button>
         )}
       </div>
+      {/* narrow screens truncate the placeholder, so its instruction is repeated in full here */}
+      <p className="composer-help" aria-hidden>
+        {placeholder}
+      </p>
     </footer>
   )
 }

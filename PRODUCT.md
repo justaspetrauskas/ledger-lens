@@ -37,6 +37,7 @@ The trust layer is the product and the chat box is just how you reach it. That l
 - Name: Ledger Lens.
 - The Danish roastery setting is flavour that makes the fictional books feel real. It does not target the Nordic market.
 - Voice (from README): plain, direct, unhyped.
+- Look: the category standard for finance software, done well rather than reinvented. Chosen by the user on 2026-12-10 over a rolled alternative, with Pennylane and Qonto setting the bar for craft.
 
 ## Evidence on Hand
 

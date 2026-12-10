@@ -15,11 +15,11 @@ export function ChartMessage({ spec }: { spec: ChartSpec }) {
     },
     plotOptions: {
       line: { isSlopeChart: false },
-      bar: { borderRadius: 3, columnWidth: '60%' },
+      bar: { borderRadius: 4, borderRadiusApplication: 'end', columnWidth: '55%' },
       pie: { donut: { size: '65%' } },
     },
     title: { text: spec.title, style: { fontSize: '13px', fontWeight: '600' } },
-    colors: ['#2563eb', '#0891b2', '#7c3aed', '#db2777', '#ea580c', '#65a30d', '#0d9488', '#64748b'],
+    colors: ['#3550d4', '#0e7490', '#7c5cc4', '#c2410c', '#4d7c0f', '#be185d', '#0f766e', '#64748b'],
     dataLabels: { enabled: false },
     tooltip: { y: { formatter: (v: number) => `DKK ${new Intl.NumberFormat('da-DK').format(v)}` } },
   }

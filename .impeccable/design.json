@@ -1,37 +1,441 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T00:00:00Z",
+  "generatedAt": "2026-12-10T13:19:13Z",
   "title": "Design System: Ledger Lens",
   "extensions": {
     "colorMeta": {
-      "ledger-blue": { "role": "primary", "displayName": "Ledger Blue", "canonical": "#2563eb", "tonalRamp": ["#0f2260", "#163391", "#1d4fd0", "#2563eb", "#5b8af0", "#93b3f6", "#d6e3ff", "#eff4ff"] },
-      "review-amber": { "role": "secondary", "displayName": "Review Amber", "canonical": "#e0a63a", "tonalRamp": ["#4a3207", "#7a530c", "#b8860b", "#e0a63a", "#f0c674", "#f7dba3", "#fff4e0", "#fffaf0"] },
-      "outflow-red": { "role": "secondary", "displayName": "Outflow Red", "canonical": "#b42318", "tonalRamp": ["#3d0b07", "#6e150e", "#911c13", "#b42318", "#d4625a", "#e0a3a0", "#fdeceb", "#fef6f5"] },
-      "inflow-green": { "role": "secondary", "displayName": "Inflow Green", "canonical": "#16803c", "tonalRamp": ["#062b14", "#0b4a22", "#10662f", "#16803c", "#4fae70", "#9adbb2", "#e6f6ec", "#f2fbf5"] },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1a2233", "tonalRamp": ["#0d121c", "#1a2233", "#323c4f", "#5b6577", "#8a93a3", "#c3c9d3", "#e4e7ec", "#f7f8fa"] },
-      "paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f7f8fa" },
-      "rule": { "role": "neutral", "displayName": "Hairline Rule", "canonical": "#e4e7ec" }
+      "accent": {
+        "role": "primary",
+        "displayName": "Ledger Indigo",
+        "canonical": "#3550d4",
+        "tonalRamp": [
+          "#151b37",
+          "#212c64",
+          "#283b94",
+          "#2c47c8",
+          "#5d71d5",
+          "#929fdd",
+          "#c4cae9",
+          "#edeff7"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Deep Indigo",
+        "canonical": "#2a42b4",
+        "tonalRamp": [
+          "#161c37",
+          "#222d63",
+          "#2b3d92",
+          "#304ac5",
+          "#5f73d3",
+          "#94a0db",
+          "#c5cbe8",
+          "#eeeff7"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Indigo Wash",
+        "canonical": "#eef1fc",
+        "tonalRamp": [
+          "#141c39",
+          "#1e2e67",
+          "#243d99",
+          "#264acf",
+          "#5874da",
+          "#90a1e0",
+          "#c2cbea",
+          "#edeff8"
+        ]
+      },
+      "accent-line": {
+        "role": "primary",
+        "displayName": "Indigo Line",
+        "canonical": "#c7d0f5",
+        "tonalRamp": [
+          "#141b39",
+          "#1e2c67",
+          "#243b98",
+          "#2747ce",
+          "#5872da",
+          "#909fe0",
+          "#c2caea",
+          "#edeff8"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "#f7f8fa",
+        "tonalRamp": [
+          "#20242c",
+          "#363e4e",
+          "#4b5872",
+          "#5f7196",
+          "#8492ae",
+          "#aab3c5",
+          "#d0d4dd",
+          "#f0f2f4"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Grey",
+        "canonical": "#f1f3f6",
+        "tonalRamp": [
+          "#21252c",
+          "#37404e",
+          "#4c5b70",
+          "#607595",
+          "#8595ad",
+          "#abb5c4",
+          "#d0d5dc",
+          "#f1f2f4"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Fill",
+        "canonical": "#f4f5f8",
+        "tonalRamp": [
+          "#20232c",
+          "#373d4e",
+          "#4c5571",
+          "#606d95",
+          "#848fae",
+          "#abb1c4",
+          "#d0d3dc",
+          "#f1f1f4"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e6eb",
+        "tonalRamp": [
+          "#22252b",
+          "#3a404b",
+          "#505b6c",
+          "#66758e",
+          "#8a95a8",
+          "#aeb5c1",
+          "#d1d5db",
+          "#f1f2f4"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Firm Hairline",
+        "canonical": "#cdd2da",
+        "tonalRamp": [
+          "#22252a",
+          "#3b414a",
+          "#525b6b",
+          "#68768c",
+          "#8b96a7",
+          "#afb6c0",
+          "#d2d5da",
+          "#f1f2f3"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#121722",
+        "tonalRamp": [
+          "#1e232e",
+          "#323c52",
+          "#455578",
+          "#556d9f",
+          "#7c8eb6",
+          "#a6b1c9",
+          "#cdd3df",
+          "#f0f1f5"
+        ]
+      },
+      "text-dim": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5a6372",
+        "tonalRamp": [
+          "#232529",
+          "#3c4148",
+          "#555c68",
+          "#6c7789",
+          "#8e96a4",
+          "#b1b6be",
+          "#d3d5da",
+          "#f1f2f3"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Inflow Green",
+        "canonical": "#16723f",
+        "tonalRamp": [
+          "#153824",
+          "#1f653e",
+          "#269758",
+          "#29cc72",
+          "#5ad892",
+          "#91deb3",
+          "#c3e9d4",
+          "#edf7f2"
+        ]
+      },
+      "green-soft": {
+        "role": "secondary",
+        "displayName": "Inflow Wash",
+        "canonical": "#ebf6ef",
+        "tonalRamp": [
+          "#1c3024",
+          "#2f563d",
+          "#3f7e56",
+          "#4da86e",
+          "#76bc8f",
+          "#a2cdb2",
+          "#cbe1d3",
+          "#eff5f1"
+        ]
+      },
+      "green-line": {
+        "role": "secondary",
+        "displayName": "Inflow Line",
+        "canonical": "#a8d5b9",
+        "tonalRamp": [
+          "#1d2f24",
+          "#30543e",
+          "#417b57",
+          "#50a470",
+          "#79b991",
+          "#a4ccb3",
+          "#cce0d4",
+          "#f0f5f2"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Outflow Red",
+        "canonical": "#b8321c",
+        "tonalRamp": [
+          "#3a1813",
+          "#69271c",
+          "#9c3221",
+          "#d33b22",
+          "#dd6855",
+          "#e2998d",
+          "#ebc7c1",
+          "#f8eeed"
+        ]
+      },
+      "red-soft": {
+        "role": "secondary",
+        "displayName": "Outflow Wash",
+        "canonical": "#fdf1ef",
+        "tonalRamp": [
+          "#3b1812",
+          "#6b251a",
+          "#9f301e",
+          "#d8381d",
+          "#e16551",
+          "#e4988b",
+          "#ecc6c0",
+          "#f8eeec"
+        ]
+      },
+      "red-line": {
+        "role": "secondary",
+        "displayName": "Outflow Line",
+        "canonical": "#efb7ad",
+        "tonalRamp": [
+          "#381a15",
+          "#652a1f",
+          "#963726",
+          "#cb4229",
+          "#d86d5a",
+          "#de9d91",
+          "#e9c9c3",
+          "#f7efed"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Review Amber",
+        "canonical": "#8a5200",
+        "tonalRamp": [
+          "#402b0c",
+          "#764c0e",
+          "#b26e0b",
+          "#f39102",
+          "#f6aa3c",
+          "#f1c27e",
+          "#f3dcba",
+          "#faf4eb"
+        ]
+      },
+      "amber-dot": {
+        "role": "secondary",
+        "displayName": "Review Dot",
+        "canonical": "#df9a1b",
+        "tonalRamp": [
+          "#3b2c12",
+          "#6b4e1a",
+          "#a0721d",
+          "#d9961c",
+          "#e2af50",
+          "#e4c58b",
+          "#ecddc0",
+          "#f8f4ec"
+        ]
+      },
+      "amber-soft": {
+        "role": "secondary",
+        "displayName": "Review Wash",
+        "canonical": "#fff7e8",
+        "tonalRamp": [
+          "#402e0c",
+          "#76520e",
+          "#b2780b",
+          "#f39f02",
+          "#f6b53c",
+          "#f1c97e",
+          "#f3dfba",
+          "#faf5eb"
+        ]
+      },
+      "amber-line": {
+        "role": "secondary",
+        "displayName": "Review Line",
+        "canonical": "#f0c674",
+        "tonalRamp": [
+          "#3b2d11",
+          "#6c5018",
+          "#a1741b",
+          "#db9a1a",
+          "#e4b14e",
+          "#e6c689",
+          "#eddebf",
+          "#f8f4ec"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Empty-state headline only." },
-      "figure": { "displayName": "Figure", "purpose": "KPI values, tabular." },
-      "body": { "displayName": "Body", "purpose": "Messages and prose in the 780px column." },
-      "control": { "displayName": "Control", "purpose": "Buttons, banners, pills." },
-      "table": { "displayName": "Table", "purpose": "Citation drawer rows, tabular." },
-      "label": { "displayName": "Label", "purpose": "Uppercase KPI labels, verdicts, risk chips." },
-      "mono": { "displayName": "Mono", "purpose": "Step-up confirmation codes only." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Empty-state heading only."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "KPI values in the summary panel; tabular figures."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The user's question, set as a heading opening each exchange."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Drawer titles, approval-card titles, brand name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Assistant answers and empty-state copy, max 72ch."
+      },
+      "ui": {
+        "displayName": "Ui",
+        "purpose": "Base interface size: nav, controls, table cells."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Button labels, review banner, audit titles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "KPI labels, as-of line, table headers, meta and notes; sentence case."
+      }
     },
     "shadows": [
-      { "name": "overlay-drawer", "value": "-8px 0 24px rgba(0,0,0,0.12)", "purpose": "Mobile drawer floating over content; the only shadow." },
-      { "name": "status-halo", "value": "0 0 0 3px rgba(22,128,60,0.18)", "purpose": "Soft ring around status dots, tinted to the dot's hue." }
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(16, 24, 40, 0.05)",
+        "purpose": "Resting: panels, buttons, current nav item, active segment."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 4px 12px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04)",
+        "purpose": "Raised: the composer only."
+      },
+      {
+        "name": "shadow-sheet",
+        "value": "-12px 0 32px -8px rgba(16, 24, 40, 0.14)",
+        "purpose": "Left edge of a drawer sheet."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px var(--accent-soft)",
+        "purpose": "Beside an accent border on focused inputs, composer and draft editor."
+      }
     ],
     "motion": [
-      { "name": "stream-cursor", "value": "blink 1s steps(1) infinite", "purpose": "Blue block cursor while an answer streams." },
-      { "name": "chat-scroll", "value": "scroll-behavior: smooth", "purpose": "Thread follows new messages." }
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "duration-tag",
+        "value": "120ms",
+        "purpose": "Citation tag colour changes."
+      },
+      {
+        "name": "duration-state",
+        "value": "150ms",
+        "purpose": "Buttons, chips, nav, inputs."
+      },
+      {
+        "name": "duration-card",
+        "value": "200ms",
+        "purpose": "Approval card state tint."
+      },
+      {
+        "name": "sheet-in",
+        "value": "220ms translateX(16px) + fade",
+        "purpose": "Drawer entrance."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition: none",
+        "purpose": "Kills all motion under prefers-reduced-motion."
+      }
     ],
     "breakpoints": [
-      { "name": "kpi-wrap", "value": "620px" },
-      { "name": "drawer-overlay", "value": "860px" }
+      {
+        "name": "top-bar",
+        "value": "900px"
+      },
+      {
+        "name": "compact",
+        "value": "640px"
+      },
+      {
+        "name": "narrow",
+        "value": "560px"
+      }
     ]
   },
   "components": [
@@ -39,97 +443,133 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Approve / Ask. The one solid blue action per context.",
+      "description": "The one primary action per decision (Ask, Approve).",
       "html": "<button class=\"ds-btn ds-btn-primary\">Approve</button>",
-      "css": ".ds-btn { border: 1px solid var(--border, #e4e7ec); background: var(--surface, #fff); color: var(--text, #1a2233); border-radius: 10px; padding: 9px 16px; font: 600 13.5px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; cursor: pointer; } .ds-btn-primary { background: var(--accent, #2563eb); border-color: var(--accent, #2563eb); color: #fff; } .ds-btn-primary:hover { background: #1d4fd0; border-color: #1d4fd0; } .ds-btn:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.5; cursor: default; }"
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-control);background:var(--surface);font:600 13.5px/1.5 Inter,system-ui,sans-serif;color:var(--text);cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color 150ms var(--ease-out),border-color 150ms var(--ease-out),color 150ms var(--ease-out);}.ds-btn:hover{background:var(--subtle);}.ds-btn:active{transform:translateY(0.5px);}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ds-btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}.ds-btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);}"
     },
     {
-      "name": "Secondary and Danger Buttons",
+      "name": "Default Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Edit draft (secondary) and Reject (danger: red text, never red fill).",
-      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-btn2\">Edit draft</button><button class=\"ds-btn2 ds-btn2-danger\">Reject</button></div>",
-      "css": ".ds-btn2 { border: 1px solid var(--border, #e4e7ec); background: var(--surface, #fff); color: var(--text, #1a2233); border-radius: 10px; padding: 9px 16px; font: 600 13.5px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; cursor: pointer; } .ds-btn2:hover { border-color: var(--accent, #2563eb); } .ds-btn2-danger { color: var(--red, #b42318); } .ds-btn2-danger:hover { border-color: var(--red, #b42318); } .ds-btn2:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }"
+      "refersTo": "button-default",
+      "description": "White, firm hairline, resting shadow; secondary actions.",
+      "html": "<button class=\"ds-btn\">Edit draft</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-control);background:var(--surface);font:600 13.5px/1.5 Inter,system-ui,sans-serif;color:var(--text);cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color 150ms var(--ease-out),border-color 150ms var(--ease-out),color 150ms var(--ease-out);}.ds-btn:hover{background:var(--subtle);}.ds-btn:active{transform:translateY(0.5px);}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
-      "name": "Composer Input",
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Reject and other destructive choices.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Reject</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-control);background:var(--surface);font:600 13.5px/1.5 Inter,system-ui,sans-serif;color:var(--text);cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color 150ms var(--ease-out),border-color 150ms var(--ease-out),color 150ms var(--ease-out);}.ds-btn:hover{background:var(--subtle);}.ds-btn:active{transform:translateY(0.5px);}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ds-btn-danger{color:var(--red);}.ds-btn-danger:hover{background:var(--red-soft);border-color:var(--red-line);}"
+    },
+    {
+      "name": "Composer",
       "kind": "input",
-      "refersTo": "input-text",
-      "description": "Question field with blue focus border and wash outline.",
-      "html": "<input class=\"ds-input\" placeholder=\"Ask about the books…\" />",
-      "css": ".ds-input { border: 1px solid var(--border, #e4e7ec); border-radius: 10px; padding: 10px 14px; font: 14px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); background: #fff; width: 320px; } .ds-input:focus, .ds-input:focus-visible { outline: 2px solid var(--accent-soft, #eff4ff); border-color: var(--accent, #2563eb); }"
-    },
-    {
-      "name": "Mode Pills",
-      "kind": "nav",
-      "refersTo": "pill-toggle-on",
-      "description": "Scripted / Live toggle in the top bar; on-state is blue wash.",
-      "html": "<div style=\"display:flex;gap:8px\"><span class=\"ds-pill ds-pill-on\">Scripted demo</span><span class=\"ds-pill\"><span class=\"ds-dot\"></span>Live API</span></div>",
-      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--border, #e4e7ec); border-radius: 999px; font: 13px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; background: #fff; color: var(--text, #1a2233); cursor: pointer; } .ds-pill:hover { border-color: var(--accent, #2563eb); } .ds-pill-on { background: var(--accent-soft, #eff4ff); border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); font-weight: 600; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green, #16803c); box-shadow: 0 0 0 3px rgba(22,128,60,0.18); }"
+      "refersTo": "composer",
+      "description": "Pinned question field; the only Raised element.",
+      "html": "<div class=\"ds-composer\"><input placeholder=\"Ask about the books…\"><button class=\"ds-btn ds-btn-primary\">Ask</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-control);background:var(--surface);font:600 13.5px/1.5 Inter,system-ui,sans-serif;color:var(--text);cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color 150ms var(--ease-out),border-color 150ms var(--ease-out),color 150ms var(--ease-out);}.ds-btn:hover{background:var(--subtle);}.ds-btn:active{transform:translateY(0.5px);}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ds-btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}.ds-composer{display:flex;gap:8px;padding:6px;max-width:520px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-panel);box-shadow:var(--shadow-md);transition:border-color 150ms var(--ease-out),box-shadow 150ms var(--ease-out);}.ds-composer:focus-within{border-color:var(--accent);box-shadow:var(--shadow-md),0 0 0 3px var(--accent-soft);}.ds-composer input{flex:1;border:0;background:none;padding:0 10px;font:14.5px Inter,system-ui,sans-serif;}.ds-composer input:focus{outline:none;}.ds-composer input::placeholder{color:#6b7382;}"
     },
     {
       "name": "Suggestion Chip",
       "kind": "chip",
-      "refersTo": "chip-suggestion",
-      "description": "Prepared questions above the composer.",
-      "html": "<button class=\"ds-chip\">Did we pay June rent?</button>",
-      "css": ".ds-chip { border: 1px solid var(--border, #e4e7ec); background: var(--bg, #f7f8fa); border-radius: 999px; padding: 6px 12px; font: 12.5px 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); cursor: pointer; } .ds-chip:hover { border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); background: var(--accent-soft, #eff4ff); } .ds-chip:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }"
+      "refersTo": "chip",
+      "description": "Suggested questions above the composer.",
+      "html": "<button class=\"ds-chip\">What did we spend on software?</button>",
+      "css": ".ds-chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;font:13px Inter,system-ui,sans-serif;color:var(--text);cursor:pointer;transition:border-color 150ms var(--ease-out),color 150ms var(--ease-out),background-color 150ms var(--ease-out);}.ds-chip:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft);}.ds-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
-      "name": "Citation Marker",
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Sidebar nav; the current item is a white raised tab with an indigo icon.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-item ds-nav-item--current\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3v-3h0A2 2 0 0 1 4 15V6.5Z\"/></svg>Assistant</span><button class=\"ds-nav-item\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"/></svg>Audit log<span class=\"ds-nav-count\">3</span></button></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:2px;width:220px;padding:12px;background:var(--sidebar);}.ds-nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-control);background:none;text-align:left;font:500 14px Inter,system-ui,sans-serif;color:var(--text-dim);cursor:pointer;transition:background-color 150ms var(--ease-out),color 150ms var(--ease-out);}button.ds-nav-item:hover{background:rgba(18,23,34,0.05);color:var(--text);}.ds-nav-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ds-nav-item--current{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm),0 0 0 1px var(--border);}.ds-nav-item--current svg{color:var(--accent);}.ds-nav-count{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Summary Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Always-on financial header: as-of line, three figures divided by hairlines.",
+      "html": "<div class=\"ds-kpis\"><div class=\"ds-asof\">As of 30 Nov 2026</div><div class=\"ds-kpi\"><span class=\"ds-kpi-label\">Cash</span><span class=\"ds-kpi-value\">DKK 412,800</span><span class=\"ds-kpi-note\">3 accounts</span></div><div class=\"ds-kpi\"><span class=\"ds-kpi-label\">Spend this month</span><span class=\"ds-kpi-value\">DKK 86,140</span><span class=\"ds-kpi-delta\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14m-6-6 6 6 6-6\"/></svg>4.2% vs Oct</span></div></div>",
+      "css": ".ds-kpis{display:flex;flex-wrap:wrap;gap:12px 0;max-width:560px;padding:12px 20px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);box-shadow:var(--shadow-sm);font-family:Inter,system-ui,sans-serif;}.ds-asof{width:100%;padding-bottom:10px;border-bottom:1px solid var(--border);font-size:12px;font-weight:500;color:var(--text-dim);}.ds-kpi{display:flex;flex-direction:column;gap:2px;min-width:150px;}.ds-kpi+.ds-kpi{border-left:1px solid var(--border);margin-left:24px;padding-left:24px;}.ds-kpi-label{font-size:12.5px;font-weight:500;color:var(--text-dim);}.ds-kpi-value{font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;color:var(--text);font-variant-numeric:tabular-nums;}.ds-kpi-note{font-size:12px;color:var(--text-dim);}.ds-kpi-delta{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Citation Tag",
       "kind": "custom",
-      "refersTo": "citation-marker",
-      "description": "Inline footnote that opens the backing ledger rows.",
-      "html": "<p class=\"ds-cite-p\">Marketing spend rose 18% year on year<button class=\"ds-cite\">1</button><button class=\"ds-cite\">2</button>.</p>",
-      "css": ".ds-cite-p { font: 15px/1.55 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); } .ds-cite { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 2px; border-radius: 6px; border: 1px solid var(--accent, #2563eb); background: var(--accent-soft, #eff4ff); color: var(--accent, #2563eb); font: 700 11px 'Avenir Next', system-ui, sans-serif; cursor: pointer; vertical-align: text-top; } .ds-cite:hover, .ds-cite:focus-visible { background: var(--accent, #2563eb); color: #fff; outline: none; }"
+      "refersTo": "citation",
+      "description": "Inline footnote in an answer that opens its source rows.",
+      "html": "<p class=\"ds-cite-p\">Software spend was DKK 18,400<button class=\"ds-cite\">1</button> in November.</p>",
+      "css": ".ds-cite-p{font:15px/1.6 Inter,system-ui,sans-serif;color:var(--text);}.ds-cite{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin:0 2px;border-radius:var(--r-tag);border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:650;line-height:1;cursor:pointer;vertical-align:2px;font-variant-numeric:tabular-nums;transition:background-color 120ms var(--ease-out),color 120ms var(--ease-out),border-color 120ms var(--ease-out);}.ds-cite:hover{background:var(--accent);border-color:var(--accent);color:#fff;}.ds-cite:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Approval Card",
       "kind": "card",
-      "refersTo": "approval-card",
-      "description": "Pending side effect awaiting human sign-off; amber by default, red when elevated.",
-      "html": "<div class=\"ds-approval\"><div class=\"ds-approval-title\">Request refund from Nordisk Kontorteknik A/S</div><div class=\"ds-approval-desc\">Suspected double payment of invoice 8841 (7.900 kr.)</div><div class=\"ds-approval-draft\">Subject: Possible double payment — invoice 8841</div><div style=\"display:flex;gap:8px;margin-top:10px\"><button class=\"ds-ab ds-ab-primary\">Approve</button><button class=\"ds-ab\">Edit draft</button><button class=\"ds-ab ds-ab-danger\">Reject</button></div></div>",
-      "css": ".ds-approval { border: 1px solid #f0c674; background: #fffaf0; border-radius: 10px; padding: 14px; font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif; color: var(--text, #1a2233); max-width: 520px; } .ds-approval-title { font-weight: 600; font-size: 15px; } .ds-approval-desc { font-size: 13px; color: var(--text-dim, #5b6577); margin-bottom: 10px; } .ds-approval-draft { font-size: 13px; background: #fff; border: 1px solid var(--border, #e4e7ec); border-radius: 8px; padding: 12px; } .ds-ab { border: 1px solid var(--border, #e4e7ec); background: #fff; border-radius: 10px; padding: 9px 16px; font: 600 13.5px inherit; font-family: inherit; cursor: pointer; } .ds-ab-primary { background: var(--accent, #2563eb); border-color: var(--accent, #2563eb); color: #fff; } .ds-ab-danger { color: var(--red, #b42318); } .ds-ab:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }"
-    },
-    {
-      "name": "KPI Figure",
-      "kind": "custom",
-      "refersTo": "figure",
-      "description": "Always-on financial header figure with label and directional delta.",
-      "html": "<div class=\"ds-kpi\"><span class=\"ds-kpi-label\">Spend · Jun 26</span><span class=\"ds-kpi-value\">315.7K kr</span><span class=\"ds-kpi-delta\">↓ 6% vs May 26</span></div>",
-      "css": ".ds-kpi { display: flex; flex-direction: column; gap: 1px; font-family: 'Avenir Next', 'Segoe UI', system-ui, sans-serif; } .ds-kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim, #5b6577); } .ds-kpi-value { font-size: 20px; font-weight: 600; line-height: 1.15; color: var(--text, #1a2233); font-variant-numeric: tabular-nums; } .ds-kpi-delta { font-size: 11.5px; font-weight: 600; color: var(--green, #16803c); }"
+      "refersTo": "approval-pending",
+      "description": "Human-in-the-loop decision, tinted by state; nothing acts until approved.",
+      "html": "<div class=\"ds-approval\"><div class=\"ds-approval-head\"><span class=\"ds-approval-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4.5l3 1.75\"/></svg></span><div><strong>Send payment reminder</strong><div class=\"ds-approval-desc\">Drafted for invoice #1042, 14 days overdue.</div></div></div><div class=\"ds-approval-actions\"><button class=\"ds-btn ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg>Approve</button><button class=\"ds-btn ds-btn-danger\">Reject</button></div></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-control);background:var(--surface);font:600 13.5px/1.5 Inter,system-ui,sans-serif;color:var(--text);cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color 150ms var(--ease-out),border-color 150ms var(--ease-out),color 150ms var(--ease-out);}.ds-btn:hover{background:var(--subtle);}.ds-btn:active{transform:translateY(0.5px);}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ds-btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}.ds-btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);}.ds-btn-danger{color:var(--red);}.ds-btn-danger:hover{background:var(--red-soft);border-color:var(--red-line);}.ds-approval{max-width:520px;padding:16px;border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:var(--r-panel);font-family:Inter,system-ui,sans-serif;}.ds-approval-head{display:flex;gap:12px;margin-bottom:12px;font-size:15px;line-height:28px;}.ds-approval-head strong{font-weight:600;}.ds-approval-icon{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--surface);color:var(--amber);box-shadow:0 0 0 1px var(--amber-line);}.ds-approval-desc{font-size:13.5px;line-height:1.5;color:#6e4a12;}.ds-approval-actions{display:flex;gap:8px;}"
     }
   ],
   "narrative": {
-    "northStar": "The Audited Notebook",
-    "overview": "Ledger Lens looks like a calm working notebook where every figure has its footnote and every action waits for a signature. The page is cool grey paper (`paper`) with white working surfaces laid on it, separated by hairline rules instead of shadows. Almost everything is ink on white. Color shows up only when it means something.\n\nIt's calm, precise and plain. Density is moderate. The reading column is capped at 780px so answers read like notes, not a dashboard. The always-on KPI strip and the citation drawer carry the data density. The system never decorates. Trust comes from the footnotes (citation markers), the sign-off cards (approvals) and the log (audit drawer). It doesn't come from ornament.",
+    "northStar": "The Category-Standard Finance Workspace",
+    "overview": "Ledger Lens is built as a finance tool, not a chat app: a fixed sidebar, a summary panel of the company's figures, a centred reading column, and full-height sheets that open onto the ledger rows behind every answer. The register is the one Pennylane and Qonto set for European finance software, played straight: cool neutral ground, white panels with hairline borders and a barely-there shadow, one refined indigo-blue for anything you can act on, and green, amber and red reserved for state. Nothing is decorative; quiet surfaces leave the figures and the decisions to carry the screen.\n\nDensity is office-desk calm: 14px interface text, 15px reading text at 1.6, a 760px column, generous 28px gutters. Inter carries everything, with tabular figures switched on per element wherever a number may sit in a column or change while you watch. Motion is short and functional: 120 to 220ms colour fades on an expo-out curve, and one slide-in for sheets. Reduced motion turns all of it off.\n\nThe ledger is the subject. The conversation is how you reach it, which is why questions are set as headings rather than bubbles, and why citations are small indigo footnote tags rather than links.",
     "keyCharacteristics": [
-      "Cool neutral paper, white surfaces, 1px hairline rules (`rule`) instead of elevation.",
-      "One interactive hue, Ledger Blue. Amber, red and green are kept for review, risk and approval/inflow states.",
-      "Pills for toggles and suggestions, 10px cards for content, 14px speech bubbles with one squared tail corner.",
-      "Every figure uses tabular numerals. Amounts are colored by direction (inflow green, outflow red).",
-      "Motion is almost absent: a blinking stream cursor, smooth chat scroll, nothing else."
+      "Left sidebar (248px) on a slightly darker neutral; main column capped at 760px.",
+      "White panels, 1px hairline borders, a 1-2px ambient shadow; depth from tone first.",
+      "One accent (indigo-blue) for actions, selection, focus and citations.",
+      "Semantic green / amber / red only for money direction and decision state, each with a soft fill and a line tint.",
+      "Inter throughout, `cv11` + `ss01` globally, tabular figures opt-in on numbers.",
+      "One drawn SVG icon set: 24px grid, 1.5px stroke, round caps."
     ],
     "rules": [
-      { "name": "The Meaning-Only Color Rule", "body": "Every non-neutral color on screen must answer \"what state is this?\" Blue means you can act on it or it's cited. Amber means awaiting review. Red means money out or elevated risk. Green means money in or approved. Never use a semantic hue for decoration.", "section": "colors" },
-      { "name": "The Not-By-Color-Alone Rule", "body": "Direction and state always have a second channel too: an arrow glyph on KPI deltas, a text verdict (APPROVED / REJECTED / PROPOSED) in the audit log, and an uppercase risk label on elevated approvals.", "section": "colors" },
-      { "name": "The Tabular Figures Rule", "body": "Every amount, count, timestamp and code uses `font-variant-numeric: tabular-nums` so columns of numbers line up like a ledger.", "section": "typography" },
-      { "name": "The Hairline Rule", "body": "Separate with a 1px `rule` border, never a shadow. Shadows are only for things that float over content.", "section": "elevation" }
+      {
+        "name": "The One Voice Rule",
+        "body": "Indigo is the only accent. If it is indigo, it is clickable, selected, focused or a citation. Nothing else gets a hue unless it reports state.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Triplet Rule",
+        "body": "Every state colour appears as ink on its own soft fill with its own line tint (`green` / `green-soft` / `green-line`). Never put a state ink on a different state's fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Direction Is Not Colour Alone Rule",
+        "body": "Every red or green figure carries a drawn arrow or a sign as well; a KPI delta is coloured by whether the move is good, and its arrow states the direction.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any number that sits in a column, a KPI, a date cell, a badge or a count sets `font-variant-numeric: tabular-nums`. Prose numbers do not.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels, headers and buttons are sentence case at their natural tracking. No uppercase label styles exist in the system.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "A new container gets a 1px `border` before it gets a shadow, and never more than the Resting shadow unless it floats over scrolling content.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "**Do** attach a citation marker to every figure an answer states.",
-      "**Do** keep Ledger Blue as the only interactive hue, and use amber, red and green only for their states.",
-      "**Do** separate surfaces with 1px `rule` borders on `paper`/`surface` layering.",
-      "**Do** use tabular numerals for every amount, count and time, and color amounts by direction.",
-      "**Do** pair every state color with text or a glyph.",
-      "**Do** cap reading content at 780px."
+      "**Do** use `accent` for exactly the things you can act on, select, focus or cite; give state its own triplet.",
+      "**Do** set `tabular-nums` on every figure, count, date cell and badge.",
+      "**Do** pair every green or red amount with a sign or a drawn arrow from the shared icon set.",
+      "**Do** draw icons from the one 24px, 1.5px-stroke, round-cap set, sized 12-18px in `currentColor`.",
+      "**Do** keep reading content inside the 760px column, with paragraphs no wider than 72ch.",
+      "**Do** keep transitions between 120 and 220ms on `cubic-bezier(0.22, 1, 0.36, 1)`, colour and opacity only, with the reduced-motion kill switch intact."
     ],
     "donts": [
-      "**Don't** add drop shadows to cards, messages or buttons. Only floating overlays get one.",
-      "**Don't** fill destructive or reject buttons red. Red fill is reserved for nothing.",
-      "**Don't** use semantic hues (amber, red, green) decoratively, or introduce a second accent hue in the UI chrome. The multi-hue chart palette lives only inside charts.",
-      "**Don't** make a proposed action look completed: pending stays amber or red until a human decides.",
-      "**Don't** exceed 26px type or add a display face. Hierarchy comes from weight and dimming."
+      "**Don't** set the conversation in chat bubbles or float it under a top bar; questions are headings and the ledger is the subject.",
+      "**Don't** introduce a second accent hue or a gradient fill; the chart series palette stays inside charts (the conversation's scroll-edge mask fade is not a fill).",
+      "**Don't** use Unicode glyphs or emoji as icons.",
+      "**Don't** stack shadows heavier than Raised or use hard, unblurred offset shadows.",
+      "**Don't** use `amber-dot` as text colour; amber text is `amber`.",
+      "**Don't** add uppercase label styles or a second typeface."
     ]
   }
 }

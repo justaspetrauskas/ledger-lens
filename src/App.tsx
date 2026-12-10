@@ -10,7 +10,7 @@ import { Composer } from './components/Composer'
 import { EmptyState } from './components/EmptyState'
 import { KpiStrip } from './components/KpiStrip'
 import { LiveModeHint } from './components/LiveModeHint'
-import { TopBar } from './components/TopBar'
+import { Sidebar } from './components/Sidebar'
 
 export default function App() {
   const access = useLiveAccess()
@@ -24,6 +24,8 @@ export default function App() {
 
   const scrollRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    // the empty state reads from the top; only a running conversation follows its newest message
+    if (messages.length === 0) return
     requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight }))
   }, [messages])
 
@@ -45,45 +47,49 @@ export default function App() {
 
   return (
     <div className="app">
-      <TopBar access={access} auditCount={audit.entries.length} onOpenAudit={openAudit} />
-      <KpiStrip />
+      <Sidebar access={access} auditCount={audit.entries.length} auditOpen={auditOpen} onOpenAudit={openAudit} />
 
-      <div className="layout">
-        <main className="chat" ref={scrollRef}>
-          {messages.length === 0 && (
-            <EmptyState
-              onAsk={(qa) => ask(qa.question, qa.id)}
-              onTryLive={canTryLive ? access.applyPublicCode : undefined}
-            />
-          )}
-
-          {messages.map((m, idx) =>
-            m.role === 'user' ? (
-              <div key={m.id} className="msg msg-user">
-                {viewOf(m).text}
-              </div>
-            ) : (
-              <AssistantMessage
-                key={m.id}
-                message={m}
-                streaming={busy && idx === messages.length - 1}
-                activeCitation={activeCitation?.messageId === m.id ? activeCitation.n : null}
-                onCitationClick={(n) => toggleCitation(m.id, n)}
-                onDecision={(action, outcome) => audit.record(m.id, action, outcome)}
+      <div className="workspace">
+        <div className="main-col">
+          <KpiStrip />
+          <main className="chat" ref={scrollRef}>
+            {messages.length === 0 && (
+              <EmptyState
+                onAsk={(qa) => ask(qa.question, qa.id)}
+                onTryLive={canTryLive ? access.applyPublicCode : undefined}
               />
-            ),
-          )}
+            )}
 
-          {waitingForFirstChunk && (
-            <div className="msg msg-assistant">
-              <span className="cursor" aria-hidden />
-            </div>
-          )}
+            {messages.map((m, idx) =>
+              m.role === 'user' ? (
+                <div key={m.id} className="msg msg-user">
+                  {viewOf(m).text}
+                </div>
+              ) : (
+                <AssistantMessage
+                  key={m.id}
+                  message={m}
+                  streaming={busy && idx === messages.length - 1}
+                  activeCitation={activeCitation?.messageId === m.id ? activeCitation.n : null}
+                  onCitationClick={(n) => toggleCitation(m.id, n)}
+                  onDecision={(action, outcome) => audit.record(m.id, action, outcome)}
+                />
+              ),
+            )}
 
-          {error && <div className="hint hint--fallback">The answer stopped partway: {error.message}</div>}
+            {waitingForFirstChunk && (
+              <div className="msg msg-assistant">
+                <span className="cursor" aria-hidden />
+              </div>
+            )}
 
-          {mode === 'live' && <LiveModeHint liveStatus={liveStatus} />}
-        </main>
+            {error && <div className="hint hint--fallback">The answer stopped partway: {error.message}</div>}
+
+            {mode === 'live' && <LiveModeHint liveStatus={liveStatus} />}
+          </main>
+
+          <Composer mode={mode} busy={busy} onAsk={ask} onStop={() => void stop()} />
+        </div>
 
         {citation && activeCitation && (
           <CitationDrawer citation={citation} index={activeCitation.n} onClose={() => setActiveCitation(null)} />
@@ -91,8 +97,6 @@ export default function App() {
 
         {auditOpen && <AuditDrawer entries={audit.entries} onClose={() => setAuditOpen(false)} />}
       </div>
-
-      <Composer mode={mode} busy={busy} onAsk={ask} onStop={() => void stop()} />
     </div>
   )
 }

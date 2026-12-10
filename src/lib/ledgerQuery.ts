@@ -105,9 +105,12 @@ export function monthSpend(month: string): number {
 export const fmtDKK = (n: number) =>
   new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK', maximumFractionDigits: 0 }).format(n)
 
-/** Compact form for headline KPI values, e.g. "1.2M kr", "285.8K kr". */
-export const fmtDKKCompact = (n: number) =>
-  `${new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n)} kr`
-
+/** "Jun 2026": a two-digit year read as a day ("Jun 26"), so prose and KPIs spell it out. */
 export const fmtMonth = (m: string) =>
-  new Date(`${m}-01T00:00:00`).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' })
+  new Date(`${m}-01T00:00:00`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
+
+/** "Jun ’26" for crowded chart axes, where the chart title already names the full range. */
+export const fmtMonthAxis = (m: string) => {
+  const y = m.slice(0, 4)
+  return `${new Date(`${m}-01T00:00:00`).toLocaleDateString('en-GB', { month: 'short' })} ’${y.slice(2)}`
+}

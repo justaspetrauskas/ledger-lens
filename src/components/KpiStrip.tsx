@@ -3,12 +3,12 @@ import {
   cashPosition,
   flaggedForReviewCount,
   fmtDKK,
-  fmtDKKCompact,
   fmtMonth,
   latestMonth,
   monthSpend,
   priorMonth,
 } from '../lib/ledgerQuery'
+import { Icon } from './Icon'
 
 // Always-on financial header (cash, latest-month spend, review count) computed from the ledger, with a declared opening-balance assumption and an explicit "as of" month.
 export function KpiStrip() {
@@ -22,18 +22,21 @@ export function KpiStrip() {
 
   return (
     <div className="kpi-strip" aria-label="Key financial indicators">
+      <div className="kpi-asof">as of {fmtMonth(latestMonth)}</div>
       <div className="kpi">
         <span className="kpi-label">Cash position</span>
-        <span className="kpi-value">{fmtDKKCompact(cash)}</span>
+        <span className="kpi-value">{fmtDKK(cash)}</span>
         <span className="kpi-note">assumes {fmtDKK(ASSUMED_OPENING_BALANCE)} opening</span>
       </div>
 
       <div className="kpi">
         <span className="kpi-label">Spend · {fmtMonth(latestMonth)}</span>
-        <span className="kpi-value">{fmtDKKCompact(spend)}</span>
+        <span className="kpi-value">{fmtDKK(spend)}</span>
         {deltaPct !== 0 && priorMonth ? (
           <span className={`kpi-delta kpi-delta--${down ? 'good' : 'bad'}`}>
-            <span aria-hidden>{down ? '↓' : '↑'}</span> {Math.abs(deltaPct)}% vs {fmtMonth(priorMonth)}
+            <Icon name={down ? 'arrowDown' : 'arrowUp'} size={13} />
+            <span className="visually-hidden">{down ? 'down' : 'up'}</span>
+            {Math.abs(deltaPct)}% vs {fmtMonth(priorMonth)}
           </span>
         ) : (
           <span className="kpi-note">flat vs {priorMonth ? fmtMonth(priorMonth) : 'prior month'}</span>
@@ -45,8 +48,6 @@ export function KpiStrip() {
         <span className="kpi-value">{flagged}</span>
         <span className="kpi-note">{flagged === 1 ? 'flagged item' : 'flagged items'}</span>
       </div>
-
-      <div className="kpi-asof">as of {fmtMonth(latestMonth)}</div>
     </div>
   )
 }

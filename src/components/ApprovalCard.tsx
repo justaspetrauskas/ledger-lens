@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import type { ProposedAction } from '../lib/types'
+import { Icon } from './Icon'
 
 type Decision = 'pending' | 'approved' | 'rejected'
 
@@ -43,7 +44,7 @@ export function ApprovalCard({
     <div className={`approval approval--${decision}${elevated ? ' approval--elevated' : ''}`}>
       <div className="approval-head">
         <span className="approval-icon" aria-hidden>
-          {decision === 'approved' ? '✓' : decision === 'rejected' ? '✕' : '⏸'}
+          <Icon name={decision === 'approved' ? 'check' : decision === 'rejected' ? 'x' : elevated ? 'alert' : 'clock'} />
         </span>
         <div>
           <div className="approval-title-row">

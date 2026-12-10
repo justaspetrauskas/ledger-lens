@@ -10,6 +10,7 @@ import {
 import { ledger, type LedgerEntry } from '../data/ledger'
 import { filterEntries, fmtDKK } from '../lib/ledgerQuery'
 import type { CitationDef } from '../lib/types'
+import { Icon } from './Icon'
 
 const col = createColumnHelper<LedgerEntry>()
 
@@ -68,7 +69,7 @@ export function CitationDrawer({
           </div>
         </div>
         <button type="button" className="drawer-close" onClick={onClose} aria-label="Close sources">
-          ✕
+          <Icon name="x" />
         </button>
       </div>
       <div className="drawer-table">
@@ -77,9 +78,20 @@ export function CitationDrawer({
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id}>
                 {hg.headers.map((h) => (
-                  <th key={h.id} onClick={h.column.getToggleSortingHandler()}>
+                  <th
+                    key={h.id}
+                    aria-sort={
+                      h.column.getIsSorted() === 'asc' ? 'ascending' : h.column.getIsSorted() === 'desc' ? 'descending' : 'none'
+                    }
+                  >
+                    <button type="button" className="th-sort" onClick={h.column.getToggleSortingHandler()}>
                     {flexRender(h.column.columnDef.header, h.getContext())}
-                    {{ asc: ' ↑', desc: ' ↓' }[h.column.getIsSorted() as string] ?? ''}
+                    {h.column.getIsSorted() && (
+                      <span className="sort-mark">
+                        <Icon name={h.column.getIsSorted() === 'asc' ? 'arrowUp' : 'arrowDown'} size={12} />
+                      </span>
+                    )}
+                    </button>
                   </th>
                 ))}
               </tr>

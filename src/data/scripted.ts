@@ -5,7 +5,7 @@ import {
   filterEntries,
   findDuplicateCandidates,
   fmtDKK,
-  fmtMonth,
+  fmtMonthAxis,
   monthlyTotals,
   sum,
 } from '../lib/ledgerQuery'
@@ -39,7 +39,7 @@ Spend returned to the normal baseline in May and June [1], so this reads as a pl
     chart: {
       type: 'bar',
       title: 'Marketing spend per month, 2026 (DKK)',
-      labels: mkt.months.map(fmtMonth),
+      labels: mkt.months.map(fmtMonthAxis),
       series: [{ name: 'Marketing', data: mkt.totals.map(Math.round) }],
     },
   },
@@ -67,7 +67,7 @@ The December peaks come from holiday-season wholesale orders; growth outside of 
     chart: {
       type: 'line',
       title: 'Monthly revenue, Jan 2024 – Jun 2026 (DKK)',
-      labels: rev.months.map(fmtMonth),
+      labels: rev.months.map(fmtMonthAxis),
       series: [{ name: 'Revenue', data: rev.totals.map(Math.round) }],
     },
   },

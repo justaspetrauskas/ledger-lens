@@ -1,8 +1,9 @@
 import { scriptedQAs, type ScriptedQA } from '../data/scripted'
-import { flaggedForReviewCount } from '../lib/ledgerQuery'
+import { findDuplicateCandidates, flaggedForReviewCount, fmtDKK } from '../lib/ledgerQuery'
 
-// How many items the assistant would flag, and the question that surfaces them.
+// How many items the assistant would flag, the rows behind them, and the question that surfaces them.
 const reviewCount = flaggedForReviewCount()
+const flaggedRows = findDuplicateCandidates()
 const anomalyQa = scriptedQAs.find((qa) => qa.id === 'anomalies')
 
 export function EmptyState({
@@ -21,11 +22,33 @@ export function EmptyState({
         ledger rows. Every answer streams in, cites the exact rows behind it, and asks before acting.
       </p>
       {reviewCount > 0 && anomalyQa && (
-        <button type="button" className="review-banner" onClick={() => onAsk(anomalyQa)}>
-          <span className="review-banner-dot" aria-hidden />
-          {reviewCount === 1 ? '1 item needs review' : `${reviewCount} items need review`}
-          <span className="review-banner-cta">Show me →</span>
-        </button>
+        <section className="review-panel" aria-label="Flagged for review">
+          <button type="button" className="review-banner" onClick={() => onAsk(anomalyQa)}>
+            <span className="review-banner-dot" aria-hidden />
+            {reviewCount === 1 ? '1 item needs review' : `${reviewCount} items need review`}
+            <span className="review-banner-cta">Show me →</span>
+          </button>
+          <table className="review-rows">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Description</th>
+                <th scope="col">Counterparty</th>
+                <th scope="col" className="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {flaggedRows.map((r) => (
+                <tr key={r.id}>
+                  <td className="date">{r.date}</td>
+                  <td>{r.description}</td>
+                  <td>{r.counterparty}</td>
+                  <td className={`num ${r.amount >= 0 ? 'amount-in' : 'amount-out'}`}>{fmtDKK(r.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       )}
       {onTryLive && (
         <p className="empty-live">
