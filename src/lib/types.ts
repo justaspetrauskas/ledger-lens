@@ -28,14 +28,11 @@ interface ProposedActionBase {
  */
 export type ProposedAction =
   | (ProposedActionBase & {
-      /** 'standard' (default) approves in one click; no confirmation value. */
       risk?: 'standard'
       confirmValue?: never
     })
   | (ProposedActionBase & {
-      /** 'elevated' (moves money) needs a step-up confirmation. */
       risk: 'elevated'
-      /** The exact (non-empty) string the user must re-type to authorize. */
       confirmValue: string
     })
 
@@ -44,13 +41,9 @@ export interface AssistantPayload {
   citations: CitationDef[]
   chart?: ChartSpec
   action?: ProposedAction
-  /** Interpretive answer (analysis, not a plain lookup) — renders a quiet "not financial advice" footer. */
+  /** Interpretive answer (analysis, not a plain lookup): renders a quiet "not financial advice" footer. */
   advisory?: boolean
 }
-
-export type ChatItem =
-  | { role: 'user'; id: string; text: string }
-  | ({ role: 'assistant'; id: string; streamedText: string; done: boolean } & AssistantPayload)
 
 // One recorded decision (or pending proposal) on an action. Server-side, shared across
 // every visitor and surface — see server/audit.ts for the storage ceiling this assumes.
