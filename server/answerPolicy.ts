@@ -1,6 +1,4 @@
-import type { FallbackReason } from '../src/lib/chatMessage'
-
-export type Mode = 'scripted' | 'live'
+import type { FallbackReason, Mode } from '../src/lib/chatMessage'
 
 export type AnswerPlan = { kind: 'live' } | { kind: 'scripted'; reason?: FallbackReason }
 

@@ -45,10 +45,6 @@ export interface AssistantPayload {
   advisory?: boolean
 }
 
-export type ChatItem =
-  | { role: 'user'; id: string; text: string }
-  | ({ role: 'assistant'; id: string; streamedText: string; done: boolean } & AssistantPayload)
-
 // One recorded decision (or pending proposal) on an action. Server-side, shared across
 // every visitor and surface — see server/audit.ts for the storage ceiling this assumes.
 export interface AuditEntry {

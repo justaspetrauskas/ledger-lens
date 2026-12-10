@@ -53,10 +53,6 @@ export function ChartMessage({ spec }: { spec: ChartSpec }) {
           xaxis: { categories: spec.labels, labels: { rotate: -35, style: { fontSize: '11px' } } },
           yaxis: { labels: { formatter: compactDKK } },
           stroke: spec.type === 'line' ? { curve: 'smooth', width: 3 } : { width: 0 },
-          plotOptions:
-            spec.type === 'bar'
-              ? { ...base.plotOptions, bar: { borderRadius: 3, columnWidth: '60%' } }
-              : base.plotOptions,
           grid: { borderColor: 'var(--border)' },
         }}
       />

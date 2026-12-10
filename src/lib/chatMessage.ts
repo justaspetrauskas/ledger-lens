@@ -8,6 +8,8 @@ export type LedgerDataParts = {
   advisory: true
 }
 
+export type Mode = 'scripted' | 'live'
+
 export type FallbackReason = 'unauthorized' | 'exhausted' | 'unavailable'
 
 export type LedgerMetadata = {
@@ -17,12 +19,10 @@ export type LedgerMetadata = {
 
 export type LedgerMessage = UIMessage<LedgerMetadata, LedgerDataParts>
 
-export interface MessageView extends AssistantPayload {
-  text: string
-}
+export type MessageView = Omit<AssistantPayload, 'answer'> & { text: string }
 
 export function viewOf(message: LedgerMessage): MessageView {
-  const view: MessageView = { text: '', answer: '', citations: [] }
+  const view: MessageView = { text: '', citations: [] }
   for (const part of message.parts) {
     if (part.type === 'text') view.text += part.text
     else if (part.type === 'data-citation') view.citations.push(part.data)
@@ -30,6 +30,5 @@ export function viewOf(message: LedgerMessage): MessageView {
     else if (part.type === 'data-action') view.action = part.data
     else if (part.type === 'data-advisory') view.advisory = true
   }
-  view.answer = view.text
   return view
 }
