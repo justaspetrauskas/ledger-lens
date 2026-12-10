@@ -6,7 +6,7 @@ import { categoryTotals, filterEntries, monthlyTotals } from '../src/lib/ledgerQ
 import type { LedgerMessage } from '../src/lib/chatMessage'
 import { filterShape, proposeActionShape, toFilter } from './ledgerSchema'
 
-const MODEL = 'claude-sonnet-5'
+export const MODEL = 'claude-sonnet-5'
 const MAX_STEPS = 8
 
 
