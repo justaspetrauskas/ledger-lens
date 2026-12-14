@@ -1,13 +1,11 @@
 // MCP tool surface over the same ledgerQuery engine the web app's live agent uses.
 // No new query logic — every tool is a thin wrapper returning { result, entry_ids, source }
 // so a client can cite the exact rows behind a number, same shape as the in-app add_citation.
-
-import { randomUUID } from 'node:crypto'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { z } from 'zod'
 import * as audit from './audit'
-import { MONTHS } from '../src/data/ledger'
+import { CATEGORIES, MONTHS } from '../src/data/ledger'
 import {
   ASSUMED_OPENING_BALANCE,
   cashPosition,
@@ -16,6 +14,7 @@ import {
   findDuplicateCandidates,
   fmtDKK,
   monthlyTotals,
+  type LedgerFilter,
 } from '../src/lib/ledgerQuery'
 import { filterShape, proposeActionShape, toFilter } from './ledgerSchema'
 
@@ -118,7 +117,7 @@ function buildServer() {
       inputSchema: proposeActionShape,
     },
     async ({ title, risk }) => {
-      audit.record({ id: `mcp-${randomUUID()}`, title, risk: risk ?? 'standard', decision: 'proposed', source: 'mcp' })
+      audit.record({ id: `mcp-${crypto.randomUUID()}`, title, risk: risk ?? 'standard', decision: 'proposed', source: 'mcp' })
       return {
         content: [
           { type: 'text', text: 'Proposed — requires human sign-off in the web app. Nothing happened.' },
