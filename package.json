@@ -11,6 +11,9 @@
     "build:all": "npm run build && npm run build:server",
     "start": "DOTENV_CONFIG_OVERRIDE=true DOTENV_CONFIG_QUIET=true node -r dotenv/config dist-server/index.js",
     "lint": "oxlint",
+    "eval": "lmnr eval",
+    "eval:tools": "lmnr eval evals/tool-selection.eval.ts",
+    "eval:agent": "lmnr eval evals/agent.eval.ts",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -30,6 +33,7 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
+    "@lmnr-ai/lmnr": "^0.9.13",
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

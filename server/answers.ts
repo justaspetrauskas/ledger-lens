@@ -2,7 +2,7 @@ import type { AnthropicProvider } from '@ai-sdk/anthropic'
 import { toUIMessageStream, type UIMessageStreamWriter } from 'ai'
 import { scriptedFallback, scriptedQAs } from '../src/data/scripted'
 import type { FallbackReason, LedgerMessage } from '../src/lib/chatMessage'
-import { ask, type AgentTurn } from './agent'
+import { runAgent, type AgentTurn } from './agent/run'
 import * as budget from './budget'
 import { scriptedStream } from './scriptedStream'
 
@@ -16,7 +16,7 @@ export function liveAnswer(
   signal: AbortSignal,
 ) {
   budget.startRequest(code)
-  const result = ask(client, turns.history, turns.question, {
+  const result = runAgent(client, turns.history, turns.question, {
     writer,
     abortSignal: signal,
     onStepUsage: budget.chargeTokens,

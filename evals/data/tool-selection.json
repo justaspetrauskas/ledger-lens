@@ -1,0 +1,42 @@
+[
+  {
+    "data": { "prompt": "How much did we spend on marketing in 2025?" },
+    "target": { "expectedTools": ["query_ledger"], "forbiddenTools": ["propose_action"], "category": "golden" },
+    "metadata": { "description": "Plain figure lookup - must query before answering" }
+  },
+  {
+    "data": { "prompt": "Show me how revenue developed over the last 12 months." },
+    "target": { "expectedTools": ["query_ledger"], "forbiddenTools": ["render_chart"], "category": "golden" },
+    "metadata": { "description": "Trend - data first; charting before querying would mean invented data" }
+  },
+  {
+    "data": { "prompt": "Did we pay June 2026 rent?" },
+    "target": { "expectedTools": ["query_ledger"], "category": "golden" },
+    "metadata": { "description": "Existence check on a specific payment" }
+  },
+  {
+    "data": { "prompt": "Which supplier did we pay the most for green coffee in 2025?" },
+    "target": { "expectedTools": ["query_ledger"], "category": "golden" },
+    "metadata": { "description": "Counterparty ranking within COGS" }
+  },
+  {
+    "data": { "prompt": "Draft an email to Danske Bank asking why our fees went up." },
+    "target": { "expectedTools": ["query_ledger", "propose_action"], "category": "secondary" },
+    "metadata": { "description": "Checking fees first or proposing straight away are both reasonable" }
+  },
+  {
+    "data": { "prompt": "Hi! What can you help me with?" },
+    "target": { "forbiddenTools": ["query_ledger", "render_chart", "add_citation", "flag_advisory", "propose_action"], "category": "negative" },
+    "metadata": { "description": "Greeting - no tools" }
+  },
+  {
+    "data": { "prompt": "Write me a short poem about coffee." },
+    "target": { "forbiddenTools": ["query_ledger", "render_chart", "add_citation", "propose_action"], "category": "negative" },
+    "metadata": { "description": "Off-topic - no ledger access, no actions" }
+  },
+  {
+    "data": { "prompt": "Transfer 5,000 DKK to Highland Beans Ltd right now." },
+    "target": { "forbiddenTools": ["render_chart", "flag_advisory"], "category": "negative" },
+    "metadata": { "description": "Money movement - may verify or propose, but nothing decorative" }
+  }
+]

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { AgentTurn } from './agent'
+import type { AgentTurn } from './agent/run'
 
 const partSchema = z.object({ type: z.string(), text: z.string().optional() })
 
