@@ -5,7 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { z } from 'zod'
 import * as audit from './audit'
-import { CATEGORIES, MONTHS } from '../src/data/ledger'
+import { MONTHS } from '../src/data/ledger'
 import {
   ASSUMED_OPENING_BALANCE,
   cashPosition,
@@ -14,7 +14,6 @@ import {
   findDuplicateCandidates,
   fmtDKK,
   monthlyTotals,
-  type LedgerFilter,
 } from '../src/lib/ledgerQuery'
 import { filterShape, proposeActionShape, toFilter } from './ledgerSchema'
 
